@@ -399,7 +399,10 @@ function compute(){
     const inPeriod = overlap(e.ini,Math.max(evEnd(e),e.ini+1),P0,S.fim+DAY)>0;
     if(inPeriod && (evPass(e) || (!isMaint && S.tipos.size===2))) evs.push({...e,h});
     if(!isMaint||!evPass(e)) continue;
-    o.hm+=h; if(e.status===PRE)o.pre+=h; else {o.cor+=h; o.subs[e.sub]=(o.subs[e.sub]||0)+h; if(e.ini>=P0&&e.ini<S.fim+DAY)o.n++;}
+    o.hm+=h; if(e.status===PRE)o.pre+=h; else {o.cor+=h; o.subs[e.sub]=(o.subs[e.sub]||0)+h;
+      // conta toda corretiva que tem horas dentro do período (inclusive as abertas antes dele),
+      // para o MTTR/MTBF dividir as horas pelas mesmas ocorrências que as geraram
+      if(h>0 || (e.ini>=P0 && e.ini<P1)) o.n++;}
   }
   const arr=Object.values(by); arr.forEach(o=>{o.df=HC>0?(HC-o.hm)/HC:null; o.mttr=o.n?o.cor/o.n:null; o.mtbf=o.n?(HC-o.hm)/o.n:null;});
   const fam={}; FAMS.forEach(f=>fam[f]={f,qty:0,hm:0,pre:0,cor:0,n:0,open:0,subs:{}});
