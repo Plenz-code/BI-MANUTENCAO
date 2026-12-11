@@ -36,7 +36,7 @@ main{padding:18px 24px 40px;max-width:1700px;margin:0 auto}
 .kpi .l{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
 .sec{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:22px 0 10px;font-weight:700;display:flex;align-items:center;gap:10px}
 .sec:after{content:"";flex:1;height:1px;background:var(--line)}
-.fams{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.fams{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
 .fam{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;transition:.15s;position:relative;overflow:hidden}
 .fam:hover{border-color:var(--blue);transform:translateY(-2px)}
 .fam.sel{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal) inset}
@@ -103,7 +103,8 @@ td{padding:7px 8px;border-bottom:1px solid var(--line)}
 .mapbar .tot{display:flex;gap:10px;margin-left:auto}
 .tot span{padding:5px 12px;border-radius:999px;font-weight:800;font-size:13px}
 .mapgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:10px}
-.mapgrid .right{display:grid;grid-template-columns:1fr 1fr;gap:10px;grid-column:2;grid-template-rows:minmax(0,1.25fr) minmax(0,1fr);min-height:0}
+.mapgrid .right{display:flex;gap:10px;grid-column:2;min-height:0;min-width:0}
+.mcol{flex:1 1 0;display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0}
 .mfam{overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;min-height:0;min-width:0}
 .mfam.big{grid-row:1}
 .mfam .cnts{flex-basis:100%;margin-left:0!important;flex-wrap:wrap}
@@ -125,72 +126,17 @@ td{padding:7px 8px;border-bottom:1px solid var(--line)}
 .mt.y{background:#f5c518}
 .mt.r{background:#ef5350;animation:pulseR 1.8s infinite}
 @keyframes pulseR{50%{box-shadow:0 0 0 4px rgba(239,83,80,.35)}}
-@media(max-width:1300px){.kpis{grid-template-columns:repeat(3,1fr)}.fams{grid-template-columns:repeat(3,1fr)}.grid2,.grid3{grid-template-columns:1fr}}
+@media(max-width:1300px){.kpis{grid-template-columns:repeat(3,1fr)}.grid2,.grid3{grid-template-columns:1fr}}
 @media(max-width:700px){.kpis,.fams{grid-template-columns:1fr 1fr}}
-
-/* ---------- Celular ---------- */
-@media(max-width:760px){
-  body{font-size:13px}
-  header{position:static;gap:10px;padding:10px 12px}
-  #hdrIcon svg{width:40px;height:28px}
-  header h1{font-size:15px;line-height:1.2}
-  header .sub{font-size:10.5px;line-height:1.3;margin-top:2px}
-  header .grow{display:none}
-  #demoBtn{display:none}
-  header .btn{padding:7px 10px;font-size:18px;flex:none}
-  header .btn .bt{display:none}
-  .tabs{top:0;padding:0 6px}
-  .tab{flex:1;text-align:center;padding:11px 6px}
-  main{padding:10px 10px 50px}
-  #tabMapa{padding:8px 8px 50px}
-  .mapbar{flex-wrap:wrap;gap:6px 10px}
-  .mapbar .tot{margin-left:0;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-  .tot span{font-size:11px;padding:5px 4px;text-align:center}
-  .mapgrid,.mapgrid .right{display:flex;flex-direction:column;height:auto!important;gap:8px}
-  .mfam{overflow:visible}
-  .mtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:5px}
-  .mt{width:auto!important;height:auto!important;aspect-ratio:1;padding:4px 2px}
-  .mt svg{width:62%!important}
-  .mt .c{font-size:11px!important}
-  .mt .h{font-size:9.5px!important}
-  .mt:hover{transform:none}
-  .filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px}
-  .filters>div:nth-child(n+3){grid-column:1/-1}
-  .filters input[type=date],.filters select{width:100%}
-  .chip{padding:6px 10px;font-size:12px}
-  .kpis{grid-template-columns:1fr 1fr;gap:8px}
-  .kpi{padding:10px;gap:8px}
-  .kpi .ic{width:34px;height:34px}
-  .kpi .ic svg{width:18px;height:18px}
-  .kpi .v{font-size:19px}
-  .kpi .l{font-size:10px}
-  .fams{grid-template-columns:1fr;gap:8px}
-  .fam:hover{transform:none}
-  .grid2,.grid3{grid-template-columns:1fr;gap:10px}
-  .grid3{margin-top:10px!important}
-  .chartbox{height:230px}
-  .eqs{grid-template-columns:repeat(2,1fr);gap:8px}
-  .eq .df{font-size:19px}
-  .sec{flex-wrap:wrap}
-  .legend{margin-left:0;flex-wrap:wrap;gap:8px;text-transform:none;letter-spacing:0;font-weight:500}
-  .search{width:100%}
-  .card>div:first-child{flex-wrap:wrap}
-  .tblwrap table{min-width:760px}
-  .modal .box{padding:14px;width:96vw;max-height:92vh}
-  .modal .kpis{grid-template-columns:1fr 1fr!important}
-  .modal .box>div:first-child{flex-wrap:wrap}
-  .modal .box>div:first-child>div:last-child{margin-left:0!important}
-  #refreshTimer{left:50%!important;transform:translateX(-50%);bottom:6px!important;white-space:nowrap}
-}
 </style>
 </head>
 <body>
 <header>
   <div id="hdrIcon"></div>
-  <div><h1>Dashboard de Disponibilidade Física — Frota da Mina</h1><div class="sub" id="fileInfo">Carregando planilha online…</div></div>
+  <div><h1>Dashboard de Disponibilidade Física — Frota da Mina</h1><div class="sub" id="fileInfo">Nenhuma planilha carregada</div></div>
   <div class="grow"></div>
   <input type="file" id="file" accept=".xlsx,.xlsm,.xls" class="hide">
-  <button class="btn" title="Carregar planilha" onclick="document.getElementById('file').click()">📂<span class="bt"> Carregar planilha</span></button>
+  <button class="btn" onclick="document.getElementById('file').click()">📂 Carregar planilha</button>
   <button class="btn ghost" id="demoBtn">Ver com dados de exemplo</button>
 </header>
 
@@ -204,7 +150,7 @@ td{padding:7px 8px;border-bottom:1px solid var(--line)}
 <div id="drop">
   <div id="dropIcon"></div>
   <h2>Arraste aqui a planilha de apontamento preenchida</h2>
-  <p>No site online a planilha carrega sozinha. Se ela não aparecer, use o arquivo <b>Apontamento_Frota_Mina</b> (.xlsx) — lido só no seu navegador.</p>
+  <p>Arquivo <b>Apontamento_Frota_Mina</b> (.xlsx). Os dados são lidos só no seu navegador e não são enviados para nenhum lugar.</p>
   <button class="btn" onclick="document.getElementById('file').click()">Escolher arquivo</button>
 </div>
 
@@ -250,7 +196,7 @@ td{padding:7px 8px;border-bottom:1px solid var(--line)}
     </div>
     <div class="tblwrap"><table id="tbl"><thead><tr>
       <th data-s="eq">Equipamento</th><th data-s="fam">Família</th><th data-s="status">Status</th><th data-s="sub">Subgrupo</th>
-      <th data-s="ini">Início</th><th data-s="fim">Fim</th><th data-s="dur">Duração (h)</th><th data-s="desc">Descrição</th><th data-s="resp">Responsável</th>
+      <th data-s="ini">Início</th><th data-s="fim">Fim</th><th data-s="dur">Duração (h)</th><th data-s="desc">Descrição</th><th data-s="obs">Observação</th>
     </tr></thead><tbody></tbody></table></div>
   </div>
 </div>
@@ -293,10 +239,17 @@ const ICONS = {
   "Pás Carregadeiras": c=>`<svg viewBox="0 0 64 44"><rect x="22" y="18" width="30" height="12" rx="2" fill="${c}"/><rect x="38" y="6" width="12" height="13" rx="1.5" fill="${c}" opacity=".85"/><path d="M22 22 L12 16 L12 20 L20 26Z" fill="${c}" opacity=".9"/><path d="M2 12 L14 12 L16 30 L4 30 Q1 22 2 12Z" fill="${c}"/><circle cx="28" cy="34" r="7" fill="#0f1b2d" stroke="${c}" stroke-width="3"/><circle cx="48" cy="34" r="7" fill="#0f1b2d" stroke="${c}" stroke-width="3"/></svg>`,
   "Equipamentos de Apoio": c=>`<svg viewBox="0 0 64 44"><rect x="4" y="12" width="34" height="18" rx="9" fill="${c}"/><rect x="40" y="12" width="16" height="18" rx="2" fill="${c}" opacity=".85"/><rect x="45" y="15" width="8" height="6" rx="1" fill="#0f1b2d" opacity=".6"/><path d="M14 18 q3 -5 6 0 q-3 4 -6 0z" fill="#0f1b2d" opacity=".5"/><rect x="2" y="29" width="56" height="3" fill="${c}" opacity=".7"/><circle cx="14" cy="35" r="6" fill="#0f1b2d" stroke="${c}" stroke-width="3"/><circle cx="48" cy="35" r="6" fill="#0f1b2d" stroke="${c}" stroke-width="3"/></svg>`
 };
-const FAMS = Object.keys(ICONS);
-const FAMCOLOR = {"Caminhões Basculantes":"#f5a623","Escavadeiras Hidráulicas":"#3b8beb","Tratores de Esteira":"#26b5c4","Pás Carregadeiras":"#9b7ede","Equipamentos de Apoio":"#7fc97f"};
+ICONS["Veículos Leves"] = c=>`<svg viewBox="0 0 64 44"><path d="M6 22 L14 12 Q16 10 19 10 L34 10 Q37 10 38 13 L40 22 Z" fill="${c}" opacity=".9"/><rect x="17" y="13" width="8" height="7" rx="1" fill="#0f1b2d" opacity=".55"/><rect x="27" y="13" width="9" height="7" rx="1" fill="#0f1b2d" opacity=".55"/><path d="M3 22 L60 22 Q62 22 62 25 L62 31 L3 31 Q2 31 2 29 L2 24 Q2 22 3 22Z" fill="${c}"/><rect x="40" y="16" width="20" height="6" rx="1" fill="${c}" opacity=".75"/><circle cx="15" cy="33" r="6" fill="#0f1b2d" stroke="${c}" stroke-width="3"/><circle cx="49" cy="33" r="6" fill="#0f1b2d" stroke="${c}" stroke-width="3"/></svg>`;
+const ICON_DEFAULT = c=>`<svg viewBox="0 0 64 44"><circle cx="32" cy="22" r="11" fill="none" stroke="${c}" stroke-width="6" stroke-dasharray="6 4"/><circle cx="32" cy="22" r="5" fill="${c}"/></svg>`;
+const iconFor = f => ICONS[f] || ICON_DEFAULT;
+const DEFAULT_FAMS = Object.keys(ICONS);
+let FAMS = [...DEFAULT_FAMS];
+const FAMCOLOR = {"Caminhões Basculantes":"#f5a623","Escavadeiras Hidráulicas":"#3b8beb","Tratores de Esteira":"#26b5c4","Pás Carregadeiras":"#9b7ede","Equipamentos de Apoio":"#7fc97f","Veículos Leves":"#ff7eb6"};
+const EXTRA_COLORS=["#e8c07d","#5fd3bc","#c38df0","#f28b82"];
+const famColor = f => FAMCOLOR[f] || (FAMCOLOR[f]=EXTRA_COLORS[Object.keys(FAMCOLOR).length%EXTRA_COLORS.length]);
 const SUBS = ["Elétrico","Borracharia","Mecânica","Avaria operacional"];
-const SUBCOLOR = {"Elétrico":"#f5d033","Borracharia":"#8d99ae","Mecânica":"#ef5350","Avaria operacional":"#f08c3a","Não informado":"#5c6f8a"};
+const SUBCOLOR_BASE = {"Elétrico":"#f5d033","Borracharia":"#8d99ae","Mecânica":"#ef5350","Avaria operacional":"#f08c3a","Não informado":"#5c6f8a"};
+const SUBCOLOR = new Proxy(SUBCOLOR_BASE,{get:(o,k)=>o[k]||"#4fc3d9"});
 const COR="Manutenção Corretiva", PRE="Manutenção Preventiva";
 const DAY=86400000, HOUR=3600000;
 document.getElementById("hdrIcon").innerHTML = ICONS["Escavadeiras Hidráulicas"]("#f5a623").replace("<svg","<svg width='54' height='38'");
@@ -320,35 +273,59 @@ const charts = {};
 function num0(v){ if(v==null||v==="") return null; if(typeof v==="number") return v; const t=String(v).trim();
   let m=t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/); if(m){const y=+m[3]<100?2000+ +m[3]:+m[3]; return Date.UTC(y,m[2]-1,+m[1])/DAY+25569;}
   m=t.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/); if(m) return (+m[1]*3600+ +m[2]*60+ +(m[3]||0))/86400; return null; }
+const norm = t => String(t==null?"":t).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/\s+/g," ").trim();
+function headerMap(row){
+  const m={}; (row||[]).forEach((h,i)=>{ const t=norm(h);
+    if(!t) return;
+    if(t==="equipamento") m.eq=i;
+    else if(t==="descricao" && m.descEq==null) m.descEq=i;
+    else if(t.startsWith("status")) m.status=i;
+    else if(t.startsWith("subgrupo")) m.sub=i;
+    else if(t==="data inicial") m.dI=i; else if(t==="hora inicial") m.hI=i;
+    else if(t==="data final") m.dF=i; else if(t==="hora final") m.hF=i;
+    else if(t.startsWith("descricao do apontamento")) m.desc=i;
+    else if(t.startsWith("responsavel")) m.resp=i;
+    else if(t.startsWith("observacao")) m.obs=i; });
+  return m;
+}
 function parseWorkbook(wb, fname){
   const equip=[], events=[], seen=new Set();
   const cad = wb.Sheets["Cadastro"];
+  let fams=[];
   if(cad){
     const rows = XLSX.utils.sheet_to_json(cad,{header:1,raw:true,defval:null});
-    FAMS.forEach((fam,i)=>{ const c=3+i*3;
-      for(let r=4;r<60;r++){ const row=rows[r]||[]; const code=row[c]; if(code==null||String(code).trim()==="") continue;
-        const k=String(code).trim(); if(seen.has(k)) continue; seen.add(k); equip.push({code:k,desc:row[c+1]||"",fam}); } });
+    const top=rows[2]||[];
+    for(let c=3;c<top.length;c++){ const name=top[c]; if(!name||!String(name).trim()) continue;
+      const fam=String(name).trim(); fams.push(fam);
+      for(let r=4;r<Math.max(rows.length,60);r++){ const row=rows[r]||[]; const code=row[c]; if(code==null||String(code).trim()==="") continue;
+        const k=String(code).trim(); if(seen.has(k)) continue; seen.add(k); equip.push({code:k,desc:row[c+1]||"",fam}); } }
   }
+  if(!fams.length) fams=DEFAULT_FAMS.filter(f=>wb.Sheets[f]);
   let meta=0.85;
   const p = wb.Sheets["Painel DF"]; if(p && p["C5"] && typeof p["C5"].v==="number") meta=p["C5"].v;
   let found=0;
-  FAMS.forEach(fam=>{
+  fams.forEach(fam=>{
     const ws = wb.Sheets[fam]; if(!ws) return; found++;
     const rows = XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:null});
-    for(let r=4;r<rows.length;r++){
+    let hr=rows.findIndex((r,i)=>i<15 && (r||[]).some(v=>norm(v)==="equipamento")); if(hr<0) hr=3;
+    const H=Object.assign({eq:1,descEq:2,status:3,sub:4,dI:5,hI:6,dF:7,hF:8},headerMap(rows[hr]));
+    const g=(x,k)=>H[k]==null?null:x[H[k]];
+    for(let r=hr+1;r<rows.length;r++){
       const x=rows[r]; if(!x) continue;
-      const code=x[1]; const dI=num0(x[5]); if(code==null||String(code).trim()===""||dI==null) continue;
-      const hI=num0(x[6])||0, dF=num0(x[7]), hF=num0(x[8])||0;
+      if(norm(x[0])==="ex.") continue;
+      const code=g(x,"eq"); const dI=num0(g(x,"dI")); if(code==null||String(code).trim()===""||dI==null) continue;
+      const hI=num0(g(x,"hI"))||0, dF=num0(g(x,"dF")), hF=num0(g(x,"hF"))||0;
       const k=String(code).trim();
-      if(!seen.has(k)){ seen.add(k); equip.push({code:k,desc:x[2]||"",fam}); }
-      const status=(x[3]||"").toString().trim();
-      events.push({eq:k, fam, status, sub: status===COR ? ((x[4]&&SUBS.includes(String(x[4]).trim()))?String(x[4]).trim():"Não informado") : "",
+      if(!seen.has(k)){ seen.add(k); equip.push({code:k,desc:g(x,"descEq")||"",fam}); }
+      const status=(g(x,"status")||"").toString().trim();
+      const sub0=(g(x,"sub")||"").toString().trim();
+      events.push({eq:k, fam, status, sub: status===COR ? (sub0||"Não informado") : sub0,
         ini: serialToMs(Math.floor(dI)+(hI%1)), fim: dF==null?null:serialToMs(Math.floor(dF)+(hF%1)),
-        desc:x[11]||"", resp:x[12]||"", obs:x[13]||""});
+        desc:g(x,"desc")||"", resp:g(x,"resp")||"", obs:g(x,"obs")||""});
     }
   });
   if(!found) throw new Error("Não encontrei as abas das famílias (Caminhões Basculantes, Escavadeiras Hidráulicas…). Use a planilha de apontamento da frota.");
-  return {equip, events, meta, fname};
+  return {equip, events, meta, fname, fams};
 }
 
 // ---------- Dados de exemplo ----------
@@ -358,6 +335,7 @@ function demo(){
     "Escavadeiras Hidráulicas": ["02","03","08","09","10","11","35","37","39"].map(n=>["EH-"+n,"Escavadeira Hidráulica"]),
     "Tratores de Esteira": [["TE-13","Trator de esteira"],["TE-16","Trator de esteira"]],
     "Pás Carregadeiras": [["PC-17","Pá carregadeira"],["PC-19","Pá carregadeira"]],
+    "Veículos Leves": ["047","048","049","050","051","052","053","054","055","056"].map(n=>["VA-"+n,"Veículo de apoio"]),
     "Equipamentos de Apoio": [["CC-09","Caminhão comboio"],["CP-05","Caminhão pipa"],["CP-17","Caminhão pipa"],["MN-11","Motoniveladora"],["PF-03","Perfuratriz"],["PF-04","Perfuratriz"],["XPE-0810","Britador"]]
   };
   let seed=7; const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
@@ -374,7 +352,7 @@ function demo(){
       events.push({eq:code,fam,status:prev?PRE:COR,sub,ini,fim,desc:prev?"Preventiva programada 250h":descs[sub],resp:["João","Marcos","Antônio","Douglas"][Math.floor(rnd()*4)],obs:""});
     }
   }
-  return {equip,events,meta:0.85,fname:"Dados de exemplo (fictícios)"};
+  return {equip,events,meta:0.85,fname:"Dados de exemplo (fictícios)",fams:[...DEFAULT_FAMS]};
 }
 
 // ---------- Cálculo ----------
@@ -399,10 +377,7 @@ function compute(){
     const inPeriod = overlap(e.ini,Math.max(evEnd(e),e.ini+1),P0,S.fim+DAY)>0;
     if(inPeriod && (evPass(e) || (!isMaint && S.tipos.size===2))) evs.push({...e,h});
     if(!isMaint||!evPass(e)) continue;
-    o.hm+=h; if(e.status===PRE)o.pre+=h; else {o.cor+=h; o.subs[e.sub]=(o.subs[e.sub]||0)+h;
-      // conta toda corretiva que tem horas dentro do período (inclusive as abertas antes dele),
-      // para o MTTR/MTBF dividir as horas pelas mesmas ocorrências que as geraram
-      if(h>0 || (e.ini>=P0 && e.ini<P1)) o.n++;}
+    o.hm+=h; if(e.status===PRE)o.pre+=h; else {o.cor+=h; o.subs[e.sub]=(o.subs[e.sub]||0)+h; if(e.ini>=P0&&e.ini<S.fim+DAY)o.n++;}
   }
   const arr=Object.values(by); arr.forEach(o=>{o.df=HC>0?(HC-o.hm)/HC:null; o.mttr=o.n?o.cor/o.n:null; o.mtbf=o.n?(HC-o.hm)/o.n:null;});
   const fam={}; FAMS.forEach(f=>fam[f]={f,qty:0,hm:0,pre:0,cor:0,n:0,open:0,subs:{}});
@@ -440,16 +415,16 @@ function render(){
   document.getElementById("fams").innerHTML = FAMS.filter(f=>R.fam[f].qty>0).map(f=>{ const F=R.fam[f]; const c=dfColor(F.df);
     const tot=F.hm||1; const segs=`<div style="width:${F.cor/tot*100}%;background:#ef5350"></div><div style="width:${F.pre/tot*100}%;background:#3b8beb"></div>`;
     return `<div class="fam ${S.fam===f?"sel":""}" data-f="${f}">
-      <div class="top"><div class="icon">${ICONS[f](FAMCOLOR[f])}<div class="name">${f}</div><div class="meta">${F.qty} equipamentos · ${F.open?`<span style="color:#ff7b78;font-weight:700">${F.open} parado(s)</span>`:"todos operando"}</div></div>${ring(F.df,c)}</div>
+      <div class="top"><div class="icon">${iconFor(f)(famColor(f))}<div class="name">${f}</div><div class="meta">${F.qty} equipamentos · ${F.open?`<span style="color:#ff7b78;font-weight:700">${F.open} parado(s)</span>`:"todos operando"}</div></div>${ring(F.df,c)}</div>
       <div class="bars">${F.hm?segs:""}</div>
       <div class="stats"><div><b>${num(F.cor)}</b>h corretiva</div><div><b>${num(F.pre)}</b>h preventiva</div><div><b>${F.n}</b>corretivas</div></div></div>`;}).join("");
   document.querySelectorAll(".fam").forEach(el=>el.onclick=()=>{S.fam=S.fam===el.dataset.f?"":el.dataset.f; document.getElementById("famSel").value=S.fam; render();});
 
   // equipamentos
   document.getElementById("eqs").innerHTML = FAMS.map(f=>{ const list=R.arr.filter(o=>o.fam===f); if(!list.length) return "";
-    return `<div class="famgroup"><div class="gh">${ICONS[f](FAMCOLOR[f])} ${f}</div><div class="eqs">${list.map(o=>{const c=dfColor(o.df); const m=metaVal();
+    return `<div class="famgroup"><div class="gh">${iconFor(f)(famColor(f))} ${f}</div><div class="eqs">${list.map(o=>{const c=dfColor(o.df); const m=metaVal();
       const cls=o.df==null?"":o.df>=m?"":o.df>=m-0.1?"mid":"bad";
-      return `<div class="eq ${cls}" data-e="${o.code}"><div class="r1"><span class="code">${o.code}</span>${ICONS[f](FAMCOLOR[f])}</div>
+      return `<div class="eq ${cls}" data-e="${o.code}"><div class="r1"><span class="code">${o.code}</span>${iconFor(f)(famColor(f))}</div>
       <div class="df" style="color:${c}">${pct(o.df)}</div><div class="d">${o.desc}</div>
       <div class="hm">${num(o.hm)} h parado · ${o.n} corr.</div>
       <span class="badge ${o.open?"mn":"op"}">${o.open?"● EM MANUTENÇÃO":"● OPERANDO"}</span></div>`;}).join("")}</div></div>`;}).join("");
@@ -465,7 +440,7 @@ function drawCharts(R){
   const lbl=R.days.map(d=>{const x=new Date(d);return String(x.getUTCDate()).padStart(2,"0")+"/"+String(x.getUTCMonth()+1).padStart(2,"0");});
   const fams=FAMS.filter(f=>R.fam[f].qty>0);
   const metaLine={label:"Meta",data:lbl.map(()=>metaVal()*100),borderColor:"#ef5350",borderDash:[6,4],pointRadius:0,borderWidth:1.5,fill:false};
-  chart("chDaily",{type:"line",data:{labels:lbl,datasets:[...fams.map(f=>({label:f,borderColor:FAMCOLOR[f],backgroundColor:FAMCOLOR[f],tension:.25,pointRadius:2,borderWidth:2,
+  chart("chDaily",{type:"line",data:{labels:lbl,datasets:[...fams.map(f=>({label:f,borderColor:famColor(f),backgroundColor:famColor(f),tension:.25,pointRadius:2,borderWidth:2,
      data:R.dhc.map((h,i)=>h>0?+(100*(1-R.daily[f][i]/(h*R.fam[f].qty))).toFixed(2):null)})),metaLine]},
     options:{maintainAspectRatio:false,scales:{y:{suggestedMin:60,max:100,ticks:{callback:v=>v+"%"}}},plugins:{legend:{position:"bottom",labels:{boxWidth:10}},tooltip:{callbacks:{label:c=>c.dataset.label+": "+(c.raw==null?"—":c.raw.toFixed(1)+"%")}}}}});
   chart("chFamHM",{type:"bar",data:{labels:fams.map(f=>f.replace(" ","\n")),datasets:[
@@ -483,7 +458,7 @@ function drawCharts(R){
     options:{indexAxis:"y",maintainAspectRatio:false,scales:{x:{stacked:true,title:{display:true,text:"horas"}},y:{stacked:true}},plugins:{legend:{position:"bottom",labels:{boxWidth:10}}}}});
   const low=[...R.arr].filter(o=>o.df!=null).sort((a,b)=>a.df-b.df).slice(0,10);
   chart("chLow",{type:"bar",data:{labels:low.map(o=>o.code),datasets:[{label:"DF",data:low.map(o=>+(o.df*100).toFixed(1)),backgroundColor:low.map(o=>dfColor(o.df)),borderRadius:3}]},
-    options:{indexAxis:"y",maintainAspectRatio:false,scales:{x:{suggestedMin:50,max:100,ticks:{callback:v=>v+"%"}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>"DF: "+c.raw.toFixed(1)+"%"}}}}});
+    options:{indexAxis:"y",maintainAspectRatio:false,scales:{x:{min:0,max:100,ticks:{callback:v=>v+"%"}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>"DF: "+c.raw.toFixed(1)+"%"}}}}});
 }
 
 function pill(s){ return s===COR?'<span class="pill c">Corretiva</span>':s===PRE?'<span class="pill p">Preventiva</span>':`<span class="pill o">${s||"—"}</span>`; }
@@ -493,22 +468,22 @@ function drawTable(R){
   rows.sort((a,b)=>{const va=k==="dur"?(evEnd(a)-a.ini):k==="fim"?(a.fim??Infinity):a[k], vb=k==="dur"?(evEnd(b)-b.ini):k==="fim"?(b.fim??Infinity):b[k]; return (va>vb?1:va<vb?-1:0)*d;});
   document.getElementById("cnt").textContent=rows.length+" apontamento(s)";
   document.querySelector("#tbl tbody").innerHTML = rows.slice(0,1500).map(e=>`<tr><td><b>${e.eq}</b></td><td>${e.fam}</td><td>${pill(e.status)}</td><td>${e.sub||""}</td>
-    <td>${fmtDT(e.ini)}</td><td>${e.fim==null?'<span class="pill a">EM ABERTO</span>':fmtDT(e.fim)}</td><td>${num((evEnd(e)-e.ini)/HOUR,2)}</td><td>${e.desc}</td><td>${e.resp}</td></tr>`).join("") ||
+    <td>${fmtDT(e.ini)}</td><td>${e.fim==null?'<span class="pill a">EM ABERTO</span>':fmtDT(e.fim)}</td><td>${num((evEnd(e)-e.ini)/HOUR,2)}</td><td>${e.desc}</td><td>${[e.obs,e.resp].filter(Boolean).join(" · ")}</td></tr>`).join("") ||
     `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:20px">Nenhum apontamento com os filtros atuais</td></tr>`;
 }
 
 function openEq(code,R){
   const o=R.arr.find(x=>x.code===code); const evs=R.evs.filter(e=>e.eq===code).sort((a,b)=>b.ini-a.ini);
   const subs=Object.entries(o.subs).map(([k,v])=>`<span class="pill" style="background:${SUBCOLOR[k]}33;color:${SUBCOLOR[k]}">${k}: ${num(v)} h</span>`).join(" ");
-  document.getElementById("mbody").innerHTML = `<div style="display:flex;gap:16px;align-items:center">${ICONS[o.fam](FAMCOLOR[o.fam]).replace("<svg","<svg width='90' height='62'")}
+  document.getElementById("mbody").innerHTML = `<div style="display:flex;gap:16px;align-items:center">${iconFor(o.fam)(famColor(o.fam)).replace("<svg","<svg width='90' height='62'")}
     <div><div style="font-size:22px;font-weight:800">${o.code}</div><div style="color:var(--muted)">${o.desc} · ${o.fam}</div>
     <span class="badge ${o.open?"mn":"op"}">${o.open?"● EM MANUTENÇÃO":"● OPERANDO"}</span></div><div style="margin-left:auto">${ring(o.df,dfColor(o.df))}</div></div>
     <div class="kpis" style="grid-template-columns:repeat(5,1fr);margin:16px 0">
       ${kpi("⏱","#3b8beb",num(o.hm),"h manutenção")}${kpi("🔧","#ef5350",num(o.cor),"h corretiva")}${kpi("🗓","#3b8beb",num(o.pre),"h preventiva")}
       ${kpi("Σ","#9b7ede",num(o.mttr)+" h","MTTR")}${kpi("↔","#26b5c4",num(o.mtbf,0)+" h","MTBF")}</div>
     <div style="margin-bottom:12px">${subs||'<span style="color:var(--muted)">Sem corretivas no período</span>'}</div>
-    <div class="tblwrap"><table><thead><tr><th>Status</th><th>Subgrupo</th><th>Início</th><th>Fim</th><th>Horas</th><th>Descrição</th><th>Responsável</th></tr></thead><tbody>
-    ${evs.map(e=>`<tr><td>${pill(e.status)}</td><td>${e.sub||""}</td><td>${fmtDT(e.ini)}</td><td>${e.fim==null?'<span class="pill a">EM ABERTO</span>':fmtDT(e.fim)}</td><td>${num((evEnd(e)-e.ini)/HOUR,2)}</td><td>${e.desc}</td><td>${e.resp}</td></tr>`).join("")||'<tr><td colspan="7" style="color:var(--muted)">Nenhum apontamento no período</td></tr>'}
+    <div class="tblwrap"><table><thead><tr><th>Status</th><th>Subgrupo</th><th>Início</th><th>Fim</th><th>Horas</th><th>Descrição</th><th>Observação</th></tr></thead><tbody>
+    ${evs.map(e=>`<tr><td>${pill(e.status)}</td><td>${e.sub||""}</td><td>${fmtDT(e.ini)}</td><td>${e.fim==null?'<span class="pill a">EM ABERTO</span>':fmtDT(e.fim)}</td><td>${num((evEnd(e)-e.ini)/HOUR,2)}</td><td>${e.desc}</td><td>${[e.obs,e.resp].filter(Boolean).join(" · ")}</td></tr>`).join("")||'<tr><td colspan="7" style="color:var(--muted)">Nenhum apontamento no período</td></tr>'}
     </tbody></table></div>`;
   document.getElementById("modal").classList.remove("hide");
 }
@@ -525,11 +500,8 @@ function setRange(kind){
   else { const ts=DATA.events.map(e=>e.ini); S.ini=ts.length?Math.floor(Math.min(...ts)/DAY)*DAY:today; S.fim=Math.max(today, ...DATA.events.map(e=>Math.floor((e.fim||0)/DAY)*DAY)); }
   document.getElementById("dIni").value=isoD(S.ini); document.getElementById("dFim").value=isoD(S.fim);
 }
-document.getElementById("subChips").innerHTML=[...SUBS,"Não informado"].map(s=>`<span class="chip sub on" data-s="${s}">${s}</span>`).join("");
 document.querySelectorAll("#tipoChips .chip").forEach(el=>el.onclick=()=>{const k=el.dataset.k; if(S.tipos.has(k)&&S.tipos.size>1){S.tipos.delete(k);el.classList.remove("on");} else {S.tipos.add(k);el.classList.add("on");} render();});
-document.querySelectorAll("#subChips .chip").forEach(el=>el.onclick=()=>{const k=el.dataset.s; if(S.subs.has(k)){S.subs.delete(k);el.classList.remove("on");} else {S.subs.add(k);el.classList.add("on");} render();});
 document.querySelectorAll(".chip.q").forEach(el=>el.onclick=()=>{setRange(el.dataset.q); render();});
-document.getElementById("famSel").innerHTML='<option value="">Todas</option>'+FAMS.map(f=>`<option>${f}</option>`).join("");
 document.getElementById("famSel").onchange=e=>{S.fam=e.target.value; render();};
 document.getElementById("dIni").onchange=e=>{ if(e.target.value){S.ini=parseIso(e.target.value); if(S.ini>S.fim){S.fim=S.ini;document.getElementById("dFim").value=e.target.value;} render();} };
 document.getElementById("dFim").onchange=e=>{ if(e.target.value){S.fim=parseIso(e.target.value); if(S.fim<S.ini){S.ini=S.fim;document.getElementById("dIni").value=e.target.value;} render();} };
@@ -550,7 +522,6 @@ function currentStatus(){
   }
   return st;
 }
-const MAP_LAYOUT = [["Caminhões Basculantes","big"],["Escavadeiras Hidráulicas"],["Equipamentos de Apoio"],["Tratores de Esteira"],["Pás Carregadeiras"]];
 function renderMapa(){
   if(!DATA) return;
   const st=currentStatus(), now=nowNaive();
@@ -562,22 +533,24 @@ function renderMapa(){
     const tiles=list.map(e=>{const s=st[e.code]; const cls=!s?"g":s.lvl===2?"r":"y"; if(cls==="g")g++; else if(cls==="y")y++; else r++;
       const hrs=s?Math.max(0,(now-s.ini)/HOUR):0;
       const tip=`${e.code} — ${e.desc}\n`+(s?`${s.status}${s.sub?" ("+s.sub+")":""}\nDesde ${fmtDT(s.ini)} (${num(hrs)} h)${s.desc?"\n"+s.desc:""}`:"Operacional");
-      return `<div class="mt ${cls}" data-e="${e.code}" title="${tip.replace(/"/g,"&quot;")}">${ICONS[f]("#0f1b2d")}<div class="c">${e.code}</div>${s?`<div class="h">${num(hrs,0)} h</div>`:""}</div>`;}).join("");
+      return `<div class="mt ${cls}" data-e="${e.code}" title="${tip.replace(/"/g,"&quot;")}">${iconFor(f)("#0f1b2d")}<div class="c">${e.code}</div>${s?`<div class="h">${num(hrs,0)} h</div>`:""}</div>`;}).join("");
     G+=g;Y+=y;Rr+=r;
-    return `<div class="mh">${ICONS[f](FAMCOLOR[f])}<span class="n">${f}</span><span style="color:var(--muted);font-size:12px">${list.length} equip.</span>
+    return `<div class="mh">${iconFor(f)(famColor(f))}<span class="n">${f}</span><span style="color:var(--muted);font-size:12px">${list.length} equip.</span>
       <div class="cnts"><span class="cnt g">● ${g} operacional</span><span class="cnt y">● ${y} preventiva</span><span class="cnt r">● ${r} corretiva</span></div></div>
       <div class="mtiles">${tiles}</div>`;
   };
-  const [big,...rest]=MAP_LAYOUT;
-  document.getElementById("mapGrid").innerHTML =
-    `<div class="mfam big" style="grid-column:1">${famHtml(big[0])}</div><div class="right">${rest.map(([f])=>`<div class="mfam">${famHtml(f)}</div>`).join("")}</div>`;
+  const fams=FAMS.map(f=>({f,n:DATA.equip.filter(e=>e.fam===f).length})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n);
+  const big=fams.shift(); const cols=[[],[]], load=[0,0];
+  fams.forEach(x=>{const w=x.n+5; const k=load[0]<=load[1]?0:1; cols[k].push(x); load[k]+=w;});
+  const colHtml=c=>`<div class="mcol">${c.map(x=>`<div class="mfam" style="flex:${x.n+5} 1 0">${famHtml(x.f)}</div>`).join("")}</div>`;
+  document.getElementById("mapGrid").innerHTML = (big?`<div class="mfam big">${famHtml(big.f)}</div>`:"")+
+    `<div class="right">${cols.filter(c=>c.length).map(colHtml).join("")}</div>`;
   document.getElementById("mapTot").innerHTML=`<span class="cnt g">${G} operacionais</span><span class="cnt y">${Y} em preventiva</span><span class="cnt r">${Rr} em corretiva</span>`;
   document.querySelectorAll("#mapGrid .mt").forEach(el=>el.onclick=()=>openEq(el.dataset.e,compute()));
   fitMapa();
 }
 function fitMapa(){
   const grid=document.getElementById("mapGrid"); if(!grid||grid.offsetParent===null) return;
-  if(window.matchMedia("(max-width:760px)").matches){ grid.style.height="auto"; return; } // celular: CSS cuida do tamanho
   const avail=window.innerHeight-grid.getBoundingClientRect().top-10;
   grid.style.height=Math.max(320,avail)+"px";
   grid.querySelectorAll(".mt").forEach(t=>{t.style.width=t.style.height="1px";});
@@ -609,13 +582,20 @@ function showTab(t){
 document.querySelectorAll(".tab").forEach(el=>el.onclick=()=>showTab(el.dataset.t));
 window.addEventListener("resize",()=>fitMapa());
 
-function load(data, manter){
-  // manter=true: atualização automática — mantém filtros, período, meta e aba atuais
-  const primeira = !DATA;
+function setupDynamic(){
+  const subs=[...SUBS]; DATA.events.forEach(e=>{ if(e.status===COR && e.sub && !subs.includes(e.sub) && e.sub!=="Não informado") subs.push(e.sub); });
+  subs.push("Não informado"); S.subs=new Set(subs);
+  document.getElementById("subChips").innerHTML=subs.map(s=>`<span class="chip sub on" data-s="${s}">${s}</span>`).join("");
+  document.querySelectorAll("#subChips .chip").forEach(el=>el.onclick=()=>{const k=el.dataset.s; if(S.subs.has(k)){S.subs.delete(k);el.classList.remove("on");} else {S.subs.add(k);el.classList.add("on");} render();});
+  document.getElementById("famSel").innerHTML='<option value="">Todas</option>'+FAMS.map(f=>`<option>${f}</option>`).join("");
+  S.fam="";
+}
+function load(data){
+  FAMS = data.fams && data.fams.length ? data.fams : [...DEFAULT_FAMS];
   DATA=data;
   document.getElementById("fileInfo").textContent=`${data.fname} · ${data.equip.length} equipamentos · ${data.events.length} apontamentos · lido em ${fmtDT(nowNaive())}`;
-  if(manter && !primeira){ render(); if(document.querySelector(".tab.on").dataset.t==="tabMapa") renderMapa(); return; }
   document.getElementById("meta").value=Math.round(data.meta*100);
+  setupDynamic();
   // período padrão: mês do apontamento mais recente (ou mês atual)
   const last = data.events.length ? Math.max(...data.events.map(e=>e.ini)) : nowNaive();
   const d=new Date(last); S.ini=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1); S.fim=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0);
@@ -627,46 +607,12 @@ function load(data, manter){
 }
 function readFile(f){
   const r=new FileReader();
-  r.onload=e=>{ try{ const wb=XLSX.read(new Uint8Array(e.target.result),{type:"array",cellDates:false}); MANUAL=true; load(parseWorkbook(wb,f.name)); }
+  r.onload=e=>{ try{ const wb=XLSX.read(new Uint8Array(e.target.result),{type:"array",cellDates:false}); load(parseWorkbook(wb,f.name)); }
     catch(err){ alert("Não foi possível ler a planilha: "+err.message); console.error(err);} };
   r.readAsArrayBuffer(f);
 }
 document.getElementById("file").onchange=e=>{ if(e.target.files[0]) readFile(e.target.files[0]); e.target.value=""; };
-document.getElementById("demoBtn").onclick=()=>{ MANUAL=true; load(demo()); };
-
-// ---------- Carga automática (site online) ----------
-// O GitHub Action mantém o arquivo planilha.xlsx atualizado no repositório;
-// o Cloudflare Pages publica e aqui o navegador baixa e processa a planilha.
-const REFRESH_MIN = 5;
-let MANUAL = false;        // se o usuário carregar um arquivo à mão, a atualização automática pausa
-let proxRefresh = 0;
-async function carregarPlanilhaAuto(manter){
-  if(MANUAL) return;
-  try{
-    const resp = await fetch("planilha.xlsx?t="+Date.now(), {cache:"no-store"});
-    if(!resp.ok) throw new Error("HTTP "+resp.status);
-    const buf = new Uint8Array(await resp.arrayBuffer());
-    if(buf.length<1000 || buf[0]!==0x50 || buf[1]!==0x4B) throw new Error("planilha.xlsx inválida ("+buf.length+" bytes)");
-    const wb = XLSX.read(buf,{type:"array",cellDates:false});
-    const mod = resp.headers.get("last-modified");
-    load(parseWorkbook(wb,"planilha.xlsx (online)"), manter);
-    if(mod) document.getElementById("fileInfo").textContent += " · arquivo de "+new Date(mod).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"});
-  }catch(err){
-    console.warn("Carga automática falhou:", err.message);
-    if(!DATA) document.getElementById("fileInfo").textContent="Não foi possível baixar a planilha online ("+err.message+") — carregue o arquivo manualmente.";
-  }
-  proxRefresh = Date.now()+REFRESH_MIN*60000;
-}
-const rt=document.createElement("div"); rt.id="refreshTimer";
-rt.style.cssText="position:fixed;left:10px;bottom:8px;font-size:11px;color:#8fa3bf;background:#16263dcc;padding:3px 8px;border-radius:6px;z-index:50";
-document.body.appendChild(rt);
-setInterval(()=>{
-  if(MANUAL){ rt.textContent="⏸ Arquivo local — atualização pausada"; rt.title="Recarregue a página para voltar à planilha online"; return; }
-  const s=Math.max(0,Math.round((proxRefresh-Date.now())/1000));
-  rt.textContent=`🔄 Próxima atualização em ${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
-  if(proxRefresh && s<=0){ proxRefresh=Date.now()+REFRESH_MIN*60000; carregarPlanilhaAuto(true); }
-},1000);
-if(location.protocol!=="file:") carregarPlanilhaAuto(false);
+document.getElementById("demoBtn").onclick=()=>load(demo());
 const drop=document.getElementById("drop");
 ["dragenter","dragover"].forEach(t=>document.addEventListener(t,e=>{e.preventDefault();drop.classList.add("over");}));
 ["dragleave","drop"].forEach(t=>document.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("over");}));
