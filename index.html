@@ -128,15 +128,70 @@ td{padding:7px 8px;border-bottom:1px solid var(--line)}
 @keyframes pulseR{50%{box-shadow:0 0 0 4px rgba(239,83,80,.35)}}
 @media(max-width:1300px){.kpis{grid-template-columns:repeat(3,1fr)}.grid2,.grid3{grid-template-columns:1fr}}
 @media(max-width:700px){.kpis,.fams{grid-template-columns:1fr 1fr}}
+
+/* ---------- Celular ---------- */
+@media(max-width:760px){
+  body{font-size:13px}
+  header{position:static;gap:10px;padding:10px 12px}
+  #hdrIcon svg{width:40px;height:28px}
+  header h1{font-size:15px;line-height:1.2}
+  header .sub{font-size:10.5px;line-height:1.3;margin-top:2px}
+  header .grow{display:none}
+  #demoBtn{display:none}
+  header .btn{padding:7px 10px;font-size:18px;flex:none}
+  header .btn .bt{display:none}
+  .tabs{top:0;padding:0 6px}
+  .tab{flex:1;text-align:center;padding:11px 6px}
+  main{padding:10px 10px 50px}
+  #tabMapa{padding:8px 8px 50px}
+  .mapbar{flex-wrap:wrap;gap:6px 10px}
+  .mapbar .tot{margin-left:0;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .tot span{font-size:11px;padding:5px 4px;text-align:center}
+  .mapgrid,.mapgrid .right,.mcol{display:flex;flex-direction:column;height:auto!important;gap:8px}
+  .mfam{overflow:visible;flex:none!important}
+  .mtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:5px}
+  .mt{width:auto!important;height:auto!important;aspect-ratio:1;padding:4px 2px}
+  .mt svg{width:62%!important}
+  .mt .c{font-size:11px!important}
+  .mt .h{font-size:9.5px!important}
+  .mt:hover{transform:none}
+  .filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px}
+  .filters>div:nth-child(n+3){grid-column:1/-1}
+  .filters input[type=date],.filters select{width:100%}
+  .chip{padding:6px 10px;font-size:12px}
+  .kpis{grid-template-columns:1fr 1fr;gap:8px}
+  .kpi{padding:10px;gap:8px}
+  .kpi .ic{width:34px;height:34px}
+  .kpi .ic svg{width:18px;height:18px}
+  .kpi .v{font-size:19px}
+  .kpi .l{font-size:10px}
+  .fams{grid-template-columns:1fr;gap:8px}
+  .fam:hover{transform:none}
+  .grid2,.grid3{grid-template-columns:1fr;gap:10px}
+  .grid3{margin-top:10px!important}
+  .chartbox{height:230px}
+  .eqs{grid-template-columns:repeat(2,1fr);gap:8px}
+  .eq .df{font-size:19px}
+  .sec{flex-wrap:wrap}
+  .legend{margin-left:0;flex-wrap:wrap;gap:8px;text-transform:none;letter-spacing:0;font-weight:500}
+  .search{width:100%}
+  .card>div:first-child{flex-wrap:wrap}
+  .tblwrap table{min-width:760px}
+  .modal .box{padding:14px;width:96vw;max-height:92vh}
+  .modal .kpis{grid-template-columns:1fr 1fr!important}
+  .modal .box>div:first-child{flex-wrap:wrap}
+  .modal .box>div:first-child>div:last-child{margin-left:0!important}
+  #refreshTimer{left:50%!important;transform:translateX(-50%);bottom:6px!important;white-space:nowrap}
+}
 </style>
 </head>
 <body>
 <header>
   <div id="hdrIcon"></div>
-  <div><h1>Dashboard de Disponibilidade Física — Frota da Mina</h1><div class="sub" id="fileInfo">Nenhuma planilha carregada</div></div>
+  <div><h1>Dashboard de Disponibilidade Física — Frota da Mina</h1><div class="sub" id="fileInfo">Carregando planilha online…</div></div>
   <div class="grow"></div>
   <input type="file" id="file" accept=".xlsx,.xlsm,.xls" class="hide">
-  <button class="btn" onclick="document.getElementById('file').click()">📂 Carregar planilha</button>
+  <button class="btn" title="Carregar planilha" onclick="document.getElementById('file').click()">📂<span class="bt"> Carregar planilha</span></button>
   <button class="btn ghost" id="demoBtn">Ver com dados de exemplo</button>
 </header>
 
@@ -150,7 +205,7 @@ td{padding:7px 8px;border-bottom:1px solid var(--line)}
 <div id="drop">
   <div id="dropIcon"></div>
   <h2>Arraste aqui a planilha de apontamento preenchida</h2>
-  <p>Arquivo <b>Apontamento_Frota_Mina</b> (.xlsx). Os dados são lidos só no seu navegador e não são enviados para nenhum lugar.</p>
+  <p>No site online a planilha carrega sozinha. Se ela não aparecer, use o arquivo <b>Apontamento_Frota_Mina</b> (.xlsx) — lido só no seu navegador.</p>
   <button class="btn" onclick="document.getElementById('file').click()">Escolher arquivo</button>
 </div>
 
@@ -377,7 +432,9 @@ function compute(){
     const inPeriod = overlap(e.ini,Math.max(evEnd(e),e.ini+1),P0,S.fim+DAY)>0;
     if(inPeriod && (evPass(e) || (!isMaint && S.tipos.size===2))) evs.push({...e,h});
     if(!isMaint||!evPass(e)) continue;
-    o.hm+=h; if(e.status===PRE)o.pre+=h; else {o.cor+=h; o.subs[e.sub]=(o.subs[e.sub]||0)+h; if(e.ini>=P0&&e.ini<S.fim+DAY)o.n++;}
+    o.hm+=h; if(e.status===PRE)o.pre+=h; else {o.cor+=h; o.subs[e.sub]=(o.subs[e.sub]||0)+h;
+      // conta toda corretiva com horas no período (inclusive abertas antes dele): MTTR/MTBF na mesma base das horas
+      if(h>0 || (e.ini>=P0 && e.ini<P1)) o.n++;}
   }
   const arr=Object.values(by); arr.forEach(o=>{o.df=HC>0?(HC-o.hm)/HC:null; o.mttr=o.n?o.cor/o.n:null; o.mtbf=o.n?(HC-o.hm)/o.n:null;});
   const fam={}; FAMS.forEach(f=>fam[f]={f,qty:0,hm:0,pre:0,cor:0,n:0,open:0,subs:{}});
@@ -551,6 +608,7 @@ function renderMapa(){
 }
 function fitMapa(){
   const grid=document.getElementById("mapGrid"); if(!grid||grid.offsetParent===null) return;
+  if(window.matchMedia("(max-width:760px)").matches){ grid.style.height="auto"; return; } // celular: CSS cuida do tamanho
   const avail=window.innerHeight-grid.getBoundingClientRect().top-10;
   grid.style.height=Math.max(320,avail)+"px";
   grid.querySelectorAll(".mt").forEach(t=>{t.style.width=t.style.height="1px";});
@@ -590,10 +648,23 @@ function setupDynamic(){
   document.getElementById("famSel").innerHTML='<option value="">Todas</option>'+FAMS.map(f=>`<option>${f}</option>`).join("");
   S.fam="";
 }
-function load(data){
+function load(data, manter){
+  // manter=true: atualização automática — mantém período, filtros, meta e aba atuais
+  const primeira = !DATA;
   FAMS = data.fams && data.fams.length ? data.fams : [...DEFAULT_FAMS];
   DATA=data;
   document.getElementById("fileInfo").textContent=`${data.fname} · ${data.equip.length} equipamentos · ${data.events.length} apontamentos · lido em ${fmtDT(nowNaive())}`;
+  if(manter && !primeira){
+    // refaz chips/família (podem surgir subgrupos ou famílias novas) preservando o que estava desligado
+    const off=[...document.querySelectorAll("#subChips .chip")].map(c=>c.dataset.s).filter(k=>!S.subs.has(k));
+    const fam=S.fam;
+    setupDynamic();
+    off.forEach(k=>{ S.subs.delete(k); const el=document.querySelector(`#subChips .chip[data-s="${k}"]`); if(el) el.classList.remove("on"); });
+    if(FAMS.includes(fam)){ S.fam=fam; document.getElementById("famSel").value=fam; }
+    render();
+    if(document.querySelector(".tab.on").dataset.t==="tabMapa") renderMapa();
+    return;
+  }
   document.getElementById("meta").value=Math.round(data.meta*100);
   setupDynamic();
   // período padrão: mês do apontamento mais recente (ou mês atual)
@@ -607,12 +678,44 @@ function load(data){
 }
 function readFile(f){
   const r=new FileReader();
-  r.onload=e=>{ try{ const wb=XLSX.read(new Uint8Array(e.target.result),{type:"array",cellDates:false}); load(parseWorkbook(wb,f.name)); }
+  r.onload=e=>{ try{ const wb=XLSX.read(new Uint8Array(e.target.result),{type:"array",cellDates:false}); MANUAL=true; load(parseWorkbook(wb,f.name)); }
     catch(err){ alert("Não foi possível ler a planilha: "+err.message); console.error(err);} };
   r.readAsArrayBuffer(f);
 }
 document.getElementById("file").onchange=e=>{ if(e.target.files[0]) readFile(e.target.files[0]); e.target.value=""; };
-document.getElementById("demoBtn").onclick=()=>load(demo());
+document.getElementById("demoBtn").onclick=()=>{ MANUAL=true; load(demo()); };
+
+// ---------- Carga automática (site online) ----------
+// O GitHub Action mantém planilha.xlsx atualizada no repositório; o Cloudflare Pages
+// publica e aqui o navegador baixa e processa a planilha. NÃO REMOVER ao trocar o layout.
+const REFRESH_MIN = 5;
+let MANUAL = false;        // arquivo carregado à mão ou dados de exemplo: pausa a atualização automática
+let proxRefresh = 0;
+async function carregarPlanilhaAuto(manter){
+  if(MANUAL) return;
+  try{
+    const resp = await fetch("planilha.xlsx?t="+Date.now(), {cache:"no-store"});
+    if(!resp.ok) throw new Error("HTTP "+resp.status);
+    const buf = new Uint8Array(await resp.arrayBuffer());
+    if(buf.length<1000 || buf[0]!==0x50 || buf[1]!==0x4B) throw new Error("planilha.xlsx inválida ("+buf.length+" bytes)");
+    const wb = XLSX.read(buf,{type:"array",cellDates:false});
+    load(parseWorkbook(wb,"planilha.xlsx (online)"), manter);
+  }catch(err){
+    console.warn("Carga automática falhou:", err.message);
+    if(!DATA) document.getElementById("fileInfo").textContent="Não foi possível baixar a planilha online ("+err.message+") — carregue o arquivo manualmente.";
+  }
+  proxRefresh = Date.now()+REFRESH_MIN*60000;
+}
+const rt=document.createElement("div"); rt.id="refreshTimer";
+rt.style.cssText="position:fixed;left:10px;bottom:8px;font-size:11px;color:#8fa3bf;background:#16263dcc;padding:3px 8px;border-radius:6px;z-index:50";
+document.body.appendChild(rt);
+setInterval(()=>{
+  if(MANUAL){ rt.textContent="⏸ Arquivo local — atualização pausada"; rt.title="Recarregue a página para voltar à planilha online"; return; }
+  const s=Math.max(0,Math.round((proxRefresh-Date.now())/1000));
+  rt.textContent=`🔄 Próxima atualização em ${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+  if(proxRefresh && s<=0){ proxRefresh=Date.now()+REFRESH_MIN*60000; carregarPlanilhaAuto(true); }
+},1000);
+if(location.protocol==="http:"||location.protocol==="https:") carregarPlanilhaAuto(false);
 const drop=document.getElementById("drop");
 ["dragenter","dragover"].forEach(t=>document.addEventListener(t,e=>{e.preventDefault();drop.classList.add("over");}));
 ["dragleave","drop"].forEach(t=>document.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("over");}));
