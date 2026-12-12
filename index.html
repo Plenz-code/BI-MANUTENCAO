@@ -458,10 +458,14 @@ function kpi(icon,bg,v,l){ return `<div class="kpi"><div class="ic" style="backg
 function render(){
   const R=compute(); const fams=Object.values(R.fam).filter(F=>F.qty>0);
   const T=fams.reduce((a,F)=>({qty:a.qty+F.qty,hm:a.hm+F.hm,hc:a.hc+F.hc,cor:a.cor+F.cor,pre:a.pre+F.pre,n:a.n+F.n,open:a.open+F.open}),{qty:0,hm:0,hc:0,cor:0,pre:0,n:0,open:0});
-  const dfT=T.hc>0?(T.hc-T.hm)/T.hc:null;
+  // DF da frota: todas as famílias, exceto Veículos Leves
+  const FORA_DF_FROTA=["veiculos leves"];
+  const famsDF=fams.filter(F=>!FORA_DF_FROTA.includes(norm(F.f)));
+  const TD=famsDF.reduce((a,F)=>({hm:a.hm+F.hm,hc:a.hc+F.hc}),{hm:0,hc:0});
+  const dfT=TD.hc>0?(TD.hc-TD.hm)/TD.hc:null;
   const svgI=(p)=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
   document.getElementById("kpis").innerHTML =
-    kpi(svgI('<path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 12l6-6"/>'),dfColor(dfT),`<span style="color:${dfColor(dfT)}">${pct(dfT)}</span>`,"DF da frota")+
+    kpi(svgI('<path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 12l6-6"/>'),dfColor(dfT),`<span style="color:${dfColor(dfT)}">${pct(dfT)}</span>`,"DF da frota <span style=\"text-transform:none;letter-spacing:0\">(sem veíc. leves)</span>")+
     kpi(svgI('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),"#3b8beb",num(T.hm),"Horas em manutenção")+
     kpi(svgI('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>'),"#ef5350",T.n,"Corretivas no período")+
     kpi(svgI('<path d="M3 12h4l3-8 4 16 3-8h4"/>'),"#9b7ede",num(T.n?T.cor/T.n:null)+" h","MTTR")+
