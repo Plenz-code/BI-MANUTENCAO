@@ -251,7 +251,7 @@ td{padding:7px 8px;border-bottom:1px solid var(--line)}
     </div>
     <div class="tblwrap"><table id="tbl"><thead><tr>
       <th data-s="eq">Equipamento</th><th data-s="fam">Família</th><th data-s="status">Status</th><th data-s="sub">Subgrupo</th>
-      <th data-s="ini">Início</th><th data-s="fim">Fim</th><th data-s="dur">Duração (h)</th><th data-s="desc">Descrição</th><th data-s="obs">Observação</th>
+      <th data-s="ini">Início</th><th data-s="fim">Fim</th><th data-s="dur">Duração (h oper.)</th><th data-s="desc">Descrição</th><th data-s="obs">Observação</th>
     </tr></thead><tbody></tbody></table></div>
   </div>
 </div>
@@ -307,6 +307,12 @@ const SUBCOLOR_BASE = {"Elétrico":"#f5d033","Borracharia":"#8d99ae","Mecânica"
 const SUBCOLOR = new Proxy(SUBCOLOR_BASE,{get:(o,k)=>o[k]||"#4fc3d9"});
 const COR="Manutenção Corretiva", PRE="Manutenção Preventiva";
 const DAY=86400000, HOUR=3600000;
+// Horário de operação da mina (lido da aba Painel DF, células P3 e P4). Só essas horas contam para DF e durações.
+let OP={ini:7/24, fim:3/24, hop:20};
+const opF = t => { const x=t/DAY-OP.ini; const k=Math.floor(x); return k*OP.hop+Math.min((x-k)*24,OP.hop); };
+const opH = (a,b) => b>a ? Math.max(0,opF(b)-opF(a)) : 0;            // horas operacionais entre a e b
+const opOv = (a0,a1,b0,b1) => opH(Math.max(a0,b0),Math.min(a1,b1));   // horas operacionais da interseção
+const hhmm = f => { const m=Math.round(f*1440)%1440; return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"); };
 document.getElementById("hdrIcon").innerHTML = ICONS["Escavadeiras Hidráulicas"]("#f5a623").replace("<svg","<svg width='54' height='38'");
 document.getElementById("dropIcon").innerHTML = ICONS["Caminhões Basculantes"]("#3b8beb").replace("<svg","<svg width='120' height='82'");
 
@@ -358,6 +364,9 @@ function parseWorkbook(wb, fname){
   if(!fams.length) fams=DEFAULT_FAMS.filter(f=>wb.Sheets[f]);
   let meta=0.85;
   const p = wb.Sheets["Painel DF"]; if(p && p["C5"] && typeof p["C5"].v==="number") meta=p["C5"].v;
+  let op={ini:7/24, fim:3/24};
+  if(p){ const a=num0(p["P3"]&&p["P3"].v), b=num0(p["P4"]&&p["P4"].v); if(a!=null&&b!=null){ op={ini:a%1, fim:b%1}; } }
+  op.hop = (((op.fim-op.ini)%1+1)%1)*24 || 24;
   let found=0;
   fams.forEach(fam=>{
     const ws = wb.Sheets[fam]; if(!ws) return; found++;
@@ -380,7 +389,7 @@ function parseWorkbook(wb, fname){
     }
   });
   if(!found) throw new Error("Não encontrei as abas das famílias (Caminhões Basculantes, Escavadeiras Hidráulicas…). Use a planilha de apontamento da frota.");
-  return {equip, events, meta, fname, fams};
+  return {equip, events, meta, fname, fams, op};
 }
 
 // ---------- Dados de exemplo ----------
@@ -419,8 +428,8 @@ function evPass(e){
   return true;
 }
 function compute(){
-  const P0=S.ini, P1=Math.min(S.fim+DAY, nowNaive());
-  const HC = Math.max(0,P1-P0)/HOUR;
+  const P0=S.ini+OP.ini*DAY, PEND=S.fim+DAY+OP.ini*DAY, P1=Math.min(PEND, nowNaive());
+  const HC = opH(P0,P1);
   const eqs = DATA.equip.filter(e=>!S.fam||e.fam===S.fam);
   const by = {}; eqs.forEach(e=>by[e.code]={...e,hm:0,pre:0,cor:0,subs:{},n:0,open:false,HC});
   const evs=[];
@@ -428,8 +437,8 @@ function compute(){
     const o=by[e.eq]; if(!o) continue;
     const isMaint = e.status===COR||e.status===PRE;
     if(isMaint && e.fim==null) o.open=true;
-    const h = overlap(e.ini,evEnd(e),P0,P1)/HOUR;
-    const inPeriod = overlap(e.ini,Math.max(evEnd(e),e.ini+1),P0,S.fim+DAY)>0;
+    const h = opOv(e.ini,evEnd(e),P0,P1);
+    const inPeriod = overlap(e.ini,Math.max(evEnd(e),e.ini+1),P0,PEND)>0;
     if(inPeriod && (evPass(e) || (!isMaint && S.tipos.size===2))) evs.push({...e,h});
     if(!isMaint||!evPass(e)) continue;
     o.hm+=h; if(e.status===PRE)o.pre+=h; else {o.cor+=h; o.subs[e.sub]=(o.subs[e.sub]||0)+h;
@@ -441,10 +450,10 @@ function compute(){
   arr.forEach(o=>{const F=fam[o.fam]; F.qty++; F.hm+=o.hm; F.pre+=o.pre; F.cor+=o.cor; F.n+=o.n; F.open+=o.open?1:0; for(const k in o.subs)F.subs[k]=(F.subs[k]||0)+o.subs[k];});
   Object.values(fam).forEach(F=>{F.hc=HC*F.qty; F.df=F.hc>0?(F.hc-F.hm)/F.hc:null;});
   // diário
-  const days=[]; for(let d=P0; d<S.fim+DAY; d+=DAY) days.push(d);
-  const daily={}; FAMS.forEach(f=>daily[f]=days.map(()=>0)); const dhc=days.map(d=>Math.max(0,Math.min(d+DAY,nowNaive())-d)/HOUR);
+  const days=[]; for(let d=P0; d<PEND; d+=DAY) days.push(d);   // dia operacional: 07:00 do dia até 03:00 do dia seguinte
+  const daily={}; FAMS.forEach(f=>daily[f]=days.map(()=>0)); const dhc=days.map(d=>opH(d,Math.min(d+DAY,nowNaive())));
   for(const e of DATA.events){ const o=by[e.eq]; if(!o||!evPass(e)) continue; const end=evEnd(e);
-    days.forEach((d,i)=>{const h=overlap(e.ini,end,d,Math.min(d+DAY,nowNaive()))/HOUR; if(h) daily[o.fam][i]+=h;}); }
+    days.forEach((d,i)=>{const h=opOv(e.ini,end,d,Math.min(d+DAY,nowNaive())); if(h) daily[o.fam][i]+=h;}); }
   return {HC,arr,fam,evs,days,daily,dhc};
 }
 
@@ -526,10 +535,10 @@ function pill(s){ return s===COR?'<span class="pill c">Corretiva</span>':s===PRE
 function drawTable(R){
   const q=S.q.toLowerCase(); let rows=R.evs.filter(e=>!q||[e.eq,e.desc,e.resp,e.sub,e.fam,e.obs].join(" ").toLowerCase().includes(q));
   const k=S.sort.k, d=S.sort.dir;
-  rows.sort((a,b)=>{const va=k==="dur"?(evEnd(a)-a.ini):k==="fim"?(a.fim??Infinity):a[k], vb=k==="dur"?(evEnd(b)-b.ini):k==="fim"?(b.fim??Infinity):b[k]; return (va>vb?1:va<vb?-1:0)*d;});
+  rows.sort((a,b)=>{const va=k==="dur"?opH(a.ini,evEnd(a)):k==="fim"?(a.fim??Infinity):a[k], vb=k==="dur"?opH(b.ini,evEnd(b)):k==="fim"?(b.fim??Infinity):b[k]; return (va>vb?1:va<vb?-1:0)*d;});
   document.getElementById("cnt").textContent=rows.length+" apontamento(s)";
   document.querySelector("#tbl tbody").innerHTML = rows.slice(0,1500).map(e=>`<tr><td><b>${e.eq}</b></td><td>${e.fam}</td><td>${pill(e.status)}</td><td>${e.sub||""}</td>
-    <td>${fmtDT(e.ini)}</td><td>${e.fim==null?'<span class="pill a">EM ABERTO</span>':fmtDT(e.fim)}</td><td>${num((evEnd(e)-e.ini)/HOUR,2)}</td><td>${e.desc}</td><td>${[e.obs,e.resp].filter(Boolean).join(" · ")}</td></tr>`).join("") ||
+    <td>${fmtDT(e.ini)}</td><td>${e.fim==null?'<span class="pill a">EM ABERTO</span>':fmtDT(e.fim)}</td><td>${num(opH(e.ini,evEnd(e)),2)}</td><td>${e.desc}</td><td>${[e.obs,e.resp].filter(Boolean).join(" · ")}</td></tr>`).join("") ||
     `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:20px">Nenhum apontamento com os filtros atuais</td></tr>`;
 }
 
@@ -543,8 +552,8 @@ function openEq(code,R){
       ${kpi("⏱","#3b8beb",num(o.hm),"h manutenção")}${kpi("🔧","#ef5350",num(o.cor),"h corretiva")}${kpi("🗓","#3b8beb",num(o.pre),"h preventiva")}
       ${kpi("Σ","#9b7ede",num(o.mttr)+" h","MTTR")}${kpi("↔","#26b5c4",num(o.mtbf,0)+" h","MTBF")}</div>
     <div style="margin-bottom:12px">${subs||'<span style="color:var(--muted)">Sem corretivas no período</span>'}</div>
-    <div class="tblwrap"><table><thead><tr><th>Status</th><th>Subgrupo</th><th>Início</th><th>Fim</th><th>Horas</th><th>Descrição</th><th>Observação</th></tr></thead><tbody>
-    ${evs.map(e=>`<tr><td>${pill(e.status)}</td><td>${e.sub||""}</td><td>${fmtDT(e.ini)}</td><td>${e.fim==null?'<span class="pill a">EM ABERTO</span>':fmtDT(e.fim)}</td><td>${num((evEnd(e)-e.ini)/HOUR,2)}</td><td>${e.desc}</td><td>${[e.obs,e.resp].filter(Boolean).join(" · ")}</td></tr>`).join("")||'<tr><td colspan="7" style="color:var(--muted)">Nenhum apontamento no período</td></tr>'}
+    <div class="tblwrap"><table><thead><tr><th>Status</th><th>Subgrupo</th><th>Início</th><th>Fim</th><th>Horas oper.</th><th>Descrição</th><th>Observação</th></tr></thead><tbody>
+    ${evs.map(e=>`<tr><td>${pill(e.status)}</td><td>${e.sub||""}</td><td>${fmtDT(e.ini)}</td><td>${e.fim==null?'<span class="pill a">EM ABERTO</span>':fmtDT(e.fim)}</td><td>${num(opH(e.ini,evEnd(e)),2)}</td><td>${e.desc}</td><td>${[e.obs,e.resp].filter(Boolean).join(" · ")}</td></tr>`).join("")||'<tr><td colspan="7" style="color:var(--muted)">Nenhum apontamento no período</td></tr>'}
     </tbody></table></div>`;
   document.getElementById("modal").classList.remove("hide");
 }
@@ -592,7 +601,7 @@ function renderMapa(){
     const list=DATA.equip.filter(e=>e.fam===f);
     let g=0,y=0,r=0;
     const tiles=list.map(e=>{const s=st[e.code]; const cls=!s?"g":s.lvl===2?"r":"y"; if(cls==="g")g++; else if(cls==="y")y++; else r++;
-      const hrs=s?Math.max(0,(now-s.ini)/HOUR):0;
+      const hrs=s?opH(s.ini,now):0;
       const tip=`${e.code} — ${e.desc}\n`+(s?`${s.status}${s.sub?" ("+s.sub+")":""}\nDesde ${fmtDT(s.ini)} (${num(hrs)} h)${s.desc?"\n"+s.desc:""}`:"Operacional");
       return `<div class="mt ${cls}" data-e="${e.code}" title="${tip.replace(/"/g,"&quot;")}">${iconFor(f)("#0f1b2d")}<div class="c">${e.code}</div>${s?`<div class="h">${num(hrs,0)} h</div>`:""}</div>`;}).join("");
     G+=g;Y+=y;Rr+=r;
@@ -656,8 +665,9 @@ function load(data, manter){
   // manter=true: atualização automática — mantém período, filtros, meta e aba atuais
   const primeira = !DATA;
   FAMS = data.fams && data.fams.length ? data.fams : [...DEFAULT_FAMS];
+  if(data.op) OP=data.op;
   DATA=data;
-  document.getElementById("fileInfo").textContent=`${data.fname} · ${data.equip.length} equipamentos · ${data.events.length} apontamentos · lido em ${fmtDT(nowNaive())}`;
+  document.getElementById("fileInfo").textContent=`${data.fname} · ${data.equip.length} equipamentos · ${data.events.length} apontamentos · operação ${hhmm(OP.ini)}–${hhmm(OP.fim)} (${num(OP.hop,0)} h/dia) · lido em ${fmtDT(nowNaive())}`;
   if(manter && !primeira){
     // refaz chips/família (podem surgir subgrupos ou famílias novas) preservando o que estava desligado
     const off=[...document.querySelectorAll("#subChips .chip")].map(c=>c.dataset.s).filter(k=>!S.subs.has(k));
